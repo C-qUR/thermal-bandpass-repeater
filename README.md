@@ -2,10 +2,9 @@
 
 Zero-dependency Python standard-library multi-stage thermal bandpass bus adapter for multi-agent LLM pipelines.
 
-## Problem: Multi-Agent Infinite Mirror Context Rot
-- Passing raw text summaries across sequential agent hops acts like two mirrors facing each other: each lossy reflection strips exact invariants while compounding conversational bloat.
-- A single dropped invariant or leaked boundary reference at Hop 0 compounds downstream into massive token bloat and GPU retry cascades.
-- Unlike 150-600 MB orchestration frameworks that add extra LLM calls per hop, `bandpass_repeater.py` (<25 KB, 0 third-party dependencies) runs on CPU in microseconds and locks downstream bus payloads to O(1) constant size.
+## Two-Stage Defense-in-Depth (`thermal-bandpass-repeater` + `hopper-gate`)
+- **Stage A — `thermal-bandpass-repeater` (Hop-0 Signal Conditioning):** Enforces SHA-256 root anchor lock (`AnchorDriftError`), strips conversational bloat, blocks pre-GPU boundary leaks (`BoundaryLeakError`), and locks bus payloads to O(1) constant token footprint in ~15 us on CPU.
+- **Stage B — `hopper-gate` (Cryptographic Handoff & Compiler/AST Promotion Gate):** Seals bus payloads via `blood_core.seal_handoff`, verifies generated replies with `hopper_gateway.check_blood_boundaries`, and commits state transitions through `blood_core.Cell` with O(1) snapshot rollback.
 
 ## Multi-Stage Bandpass Architecture
 1. **Root Anchor Lock:** SHA-256 verification against the frozen root specification (`AnchorDriftError` on drift).
@@ -26,6 +25,13 @@ Measured on AMD Ryzen 7 9850X3D + AMD Radeon RX 9070 XT (5-hop A/B run via `olla
 | 5 | 185 | 95 | +48.6% | 18.54 | 9.88 | 25.90 |
 | **Total** | **675** | **475** | **+29.63%** | **154.58 ms** | **70.40 ms (-54.5%)** | **132.80 us** |
 
+### End-to-End Two-Stage PoC (`hopper_bridge.py`)
+- **Stage 1 Repeater:** `14.6 us` (`cooled_dropped=1`)
+- **Stage 2 Handoff Seal:** `VERIFIED` (`anchor=726cc10ed29aff83`)
+- **Stage 3 Local LLM (`qwen2.5-coder:7b`):** `105` prompt tokens, `33.68 ms` prefill
+- **Stage 4 `hopper-gate` Commit:** `BOUNDARY_CHECK=PASS`, `CELL_OK=True`
+- **Adversarial Leak Tripwire:** `BLOCKED_AT_HOP_0=True` (`0` GPU tokens wasted)
+
 ## Quickstart
 ```bash
 # Run offline deterministic unit test suite
@@ -33,6 +39,9 @@ python -m unittest -v test_bandpass_repeater.py
 
 # Run live A/B hardware benchmark against local Ollama
 python ollama_live_proof.py
+
+# Run end-to-end two-stage PoC with hopper-gate
+python hopper_bridge.py
 ```
 
 ## Intellectual Property & License
