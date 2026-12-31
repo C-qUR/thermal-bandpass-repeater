@@ -18,6 +18,6 @@ jobs:
         run: |
           python -c "import pathlib, sys; bad=[str(p) for p in pathlib.Path(\".\").rglob(\"*\") if p.is_file() and \".git\" not in p.parts and b\"\\x00\" in p.read_bytes()]; sys.exit(f\"Binary files forbidden: {bad}\") if bad else print(\"ZERO_BINARY_OK\")"
       - name: Compile Check
-        run: python -m py_compile bandpass_repeater.py test_bandpass_repeater.py
+        run: python -m py_compile bandpass_repeater.py test_bandpass_repeater.py ollama_live_proof.py
       - name: Unit Tests
         run: python -m unittest -v test_bandpass_repeater.py
