@@ -3,8 +3,8 @@
 Zero-dependency Python standard-library multi-stage thermal bandpass bus adapter for multi-agent LLM pipelines.
 
 ## Two-Stage Defense-in-Depth (`thermal-bandpass-repeater` + `hopper-gate`)
-- **Stage A — `thermal-bandpass-repeater` (Hop-0 Signal Conditioning):** Enforces SHA-256 root anchor lock (`AnchorDriftError`), strips conversational bloat, blocks pre-GPU boundary leaks (`BoundaryLeakError`), and locks bus payloads to O(1) constant token footprint in ~15 us on CPU.
-- **Stage B — `hopper-gate` (Cryptographic Handoff & Compiler/AST Promotion Gate):** Seals bus payloads via `blood_core.seal_handoff`, verifies generated replies with `hopper_gateway.check_blood_boundaries`, and commits state transitions through `blood_core.Cell` with O(1) snapshot rollback.
+- **Stage A -- `thermal-bandpass-repeater` (Hop-0 Signal Conditioning):** Enforces SHA-256 root anchor lock (`AnchorDriftError`), strips conversational bloat, blocks pre-GPU boundary leaks (`BoundaryLeakError`), and locks bus payloads to O(1) constant token footprint in ~15 us on CPU.
+- **Stage B -- `hopper-gate` (Cryptographic Handoff & Compiler/AST Promotion Gate):** Seals bus payloads via `blood_core.seal_handoff`, verifies generated replies with `hopper_gateway.check_blood_boundaries`, and commits state transitions through `blood_core.Cell` with O(1) snapshot rollback.
 
 ## Multi-Stage Bandpass Architecture
 1. **Root Anchor Lock:** SHA-256 verification against the frozen root specification (`AnchorDriftError` on drift).
