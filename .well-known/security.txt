@@ -1,0 +1,4 @@
+Contact: https://github.com/C-qUR/thermal-bandpass-repeater/security/advisories
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://github.com/C-qUR/thermal-bandpass-repeater/blob/main/.well-known/security.txt
