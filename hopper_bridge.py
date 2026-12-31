@@ -2,7 +2,7 @@ import json, os, sys, tempfile, time, urllib.request
 from pathlib import Path
 from bandpass_repeater import ThermalBandpassRepeater, BoundaryLeakError
 
-HOPPER_DIR = Path(os.environ.get("HOPPER_GATE_DIR", r"C:\Users\cqhor\hopper-gate"))
+HOPPER_DIR = Path(os.environ.get("HOPPER_GATE_DIR", str(Path.home() / "hopper-gate")))
 if str(HOPPER_DIR) not in sys.path:
     sys.path.insert(0, str(HOPPER_DIR))
 
